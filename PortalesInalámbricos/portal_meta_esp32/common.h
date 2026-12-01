@@ -22,11 +22,7 @@
 // 8.5 dBm alcanza de sobra para portales a pocos metros. Si necesitas más
 // alcance prueba WIFI_POWER_11dBm o WIFI_POWER_13dBm.
 // La ESP32 Dev Module tiene antena de PCB más grande y aguanta más potencia.
-#if CONFIG_IDF_TARGET_ESP32
-  #define WIFI_POTENCIA_TX  WIFI_POWER_11dBm
-#else
-  #define WIFI_POTENCIA_TX  WIFI_POWER_8_5dBm
-#endif
+#define WIFI_POTENCIA_TX  WIFI_POWER_11dBm
 
 // Contadores de radio para el diagnóstico (los usan ambos portales)
 static volatile uint32_t radioRecibidos   = 0;  // mensajes válidos recibidos
@@ -65,7 +61,7 @@ static volatile int      radioUltimoError = 0;  // último error de esp_now_send
 
 // El robot se detecta cuando la distancia se aleja de la línea base
 // (más cerca o más lejos) en al menos esta cantidad de mm:
-#define UMBRAL_CAMBIO_MM  15
+#define UMBRAL_CAMBIO_MM  10
 
 // Muestras para calibrar la línea base (con 50 ms entre cada una)
 #define MUESTRAS_CALIBRACION 20

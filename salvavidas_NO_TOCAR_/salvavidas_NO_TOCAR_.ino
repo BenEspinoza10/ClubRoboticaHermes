@@ -105,7 +105,7 @@ void setup() {
 }
 
 void loop() {
-  siguelineas(0.4,0.15,70,50,150);
+  siguelineas(0.4,0.15, 75,100,150);
   hitos();
 }
 
